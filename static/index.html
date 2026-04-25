@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Triadic Dialog Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="page-glow page-glow-left"></div>
+    <div class="page-glow page-glow-right"></div>
+    <main class="layout">
+      <section class="hero panel">
+        <div class="hero-copy">
+          <h1>Triadic Dialog Generator</h1>
+          <p>Claude and OpenAI respond side by side from the same shared transcript.</p>
+        </div>
+        <div class="hero-meta-inline">
+          <span class="meta-inline"><span class="meta-label">Mode</span> Parallel streaming</span>
+          <span class="meta-inline"><span class="meta-label">State</span> <strong id="status-line">Idle</strong></span>
+        </div>
+      </section>
+
+      <section class="composer panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Compose Turn</h2>
+            <p>Ask both models the same question, then push the dialogue forward from their disagreement.</p>
+          </div>
+          <div class="pill">Single shared transcript</div>
+        </div>
+        <form id="prompt-form">
+          <textarea
+            id="prompt-input"
+            name="prompt"
+            rows="7"
+            placeholder="Ask a question, request a critique, or tell one provider to revise in light of the other's response."
+          ></textarea>
+          <div class="composer-actions">
+            <div class="button-row">
+              <button type="submit">Send Turn</button>
+              <button type="button" id="reset-button" class="secondary">Reset Session</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section class="panes">
+        <article class="pane panel pane-claude">
+          <header class="pane-header">
+            <div>
+              <div class="pane-label">Provider A</div>
+              <h2>Claude</h2>
+            </div>
+            <span class="provider-dot provider-dot-claude"></span>
+          </header>
+          <pre id="claude-output" class="provider-output">Waiting for response...</pre>
+        </article>
+        <article class="pane panel pane-openai">
+          <header class="pane-header">
+            <div>
+              <div class="pane-label">Provider B</div>
+              <h2>OpenAI</h2>
+            </div>
+            <span class="provider-dot provider-dot-openai"></span>
+          </header>
+          <pre id="openai-output" class="provider-output">Waiting for response...</pre>
+        </article>
+      </section>
+
+      <section class="transcript panel">
+        <header class="panel-heading">
+          <div>
+            <h2>Transcript</h2>
+            <p>Canonical turn log for the current session.</p>
+          </div>
+          <div class="pill" id="turn-count">0 turns</div>
+        </header>
+        <div id="transcript-log"></div>
+      </section>
+    </main>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

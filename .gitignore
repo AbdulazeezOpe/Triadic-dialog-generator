@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+
+# Test and local tooling output
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.test_output/
+.acceptance_output/
+
+# Editor and OS files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Local configuration and secrets
+config.toml
+.env
+.env.*
+
+# Runtime session output
+triad_sessions/

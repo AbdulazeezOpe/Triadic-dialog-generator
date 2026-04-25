@@ -1,0 +1,14 @@
+[app]
+session_dir = "~/Archeogen/triad_sessions/"
+
+[providers.claude]
+api_key = "your-anthropic-key"
+model = "claude-sonnet-4-5"
+timeout_seconds = 120
+system_prompt_path = "prompts/claude_system.txt"
+
+[providers.openai]
+api_key = "your-openai-key"
+model = "gpt-4o"
+timeout_seconds = 120
+system_prompt_path = "prompts/openai_system.txt"
