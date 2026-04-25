@@ -143,6 +143,12 @@ The UI is intentionally simple:
 
 The frontend is deliberately minimal so the important behavior stays centered on shared context and streaming, not interface complexity.
 
+## Interface Preview
+
+Add a screenshot at `docs/interface.png` and GitHub will render it here:
+
+![Triadic Dialog Generator interface](docs/interface.png)
+
 ## Persistence
 
 Each session writes matching Markdown and JSON files to the configured session directory. The default directory is `~/Archeogen/triad_sessions/`.
@@ -189,6 +195,7 @@ The `error` object contains:
 - `static/`: HTML, CSS, and browser-side JavaScript
 - `tests/`: automated checks for orchestration and transcript behavior
 - `examples/`: example transcript artifacts
+- `docs/`: README images and supporting documentation assets
 
 ## Design Principles
 
